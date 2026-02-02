@@ -1,0 +1,259 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file    ux_device_cdc_acm.c
+  * @author  MCD Application Team
+  * @brief   USBX Device applicative file
+  ******************************************************************************
+    * @attention
+  *
+  * Copyright (c) 2025 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+/* Includes ------------------------------------------------------------------*/
+#include "ux_device_cdc_acm.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include <WIFI.h>
+#include <app_threadx.h>
+#include <app_usbx_device.h>
+#include "stdint.h"
+#include <Flash.h>
+#include "Crc.h"
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+#define FILE_TIMEOUT_MS 2000
+
+uint8_t UserRxBuffer[1024];
+
+uint8_t rx_buf[1024];
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+extern TX_EVENT_FLAGS_GROUP event_flags;
+extern TX_QUEUE flash_queue;
+extern TX_QUEUE usb_rx_queue;
+extern uint32_t total_len;
+extern uint16_t crc_usb;
+
+
+UX_SLAVE_CLASS_CDC_ACM *cdc_acm;
+uint32_t total_bytes=0;
+flash_packet_t pkt_flash;
+
+
+
+uint32_t usb_delay_flag=0;
+
+
+uint16_t crc_flash = CRC16_START_VALUE;
+
+
+
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+/* USER CODE BEGIN PV */
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/* Private user code ---------------------------------------------------------*/
+/* USER CODE BEGIN 0 */
+
+void CB_init(flash_cb_t *cb)
+{
+	cb->write_sector = 4096;
+	cb->write_offset = 0;
+	cb->read_sector = 4096;
+	cb->read_offset = 0;
+
+	cb->used_bytes = 0;
+	cb->state = FLASH_EMPTY;
+
+
+
+
+}
+
+
+static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+{
+	cb->write_offset += size;
+	while(cb->write_offset >= FLASH_SECTOR_SIZE)
+	{
+		cb->write_offset -= FLASH_SECTOR_SIZE;
+		cb->write_sector++;
+		if(cb->write_sector >= FLASH_SECTOR_END)
+		{
+			cb->write_sector = FLASH_SECTOR_START;
+		}
+	}
+}
+
+uint8_t readbuf[32] = {0};
+void Flash_Rewrite_Test(void)
+{
+    uint8_t write1[] = "HELLO_FLASH";
+    uint8_t write2[] = "NEW_DATA_OK";
+
+
+    uint32_t sector = 0;
+    uint16_t offset = 0;
+
+    /* -------- First write -------- */
+    Flash_EraseSector(sector);
+
+    Flash_WriteBuffer(sector, offset, write1, sizeof(write1));
+    Flash_ReadBuffer(sector, offset, readbuf, sizeof(write1));
+
+    // breakpoint here → readbuf should be "HELLO_FLASH"
+
+    /* -------- Rewrite -------- */
+    memset(readbuf, 0, sizeof(readbuf));
+
+//    Flash_EraseSector(sector);   // MUST erase again
+
+    Flash_WriteBuffer(sector, offset, write2, sizeof(write2));
+    Flash_ReadBuffer(sector, offset, readbuf, sizeof(write2));
+
+    // breakpoint here → readbuf should be "NEW_DATA_OK"
+}
+
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  USBD_CDC_ACM_Activate
+  *         This function is called when insertion of a CDC ACM device.
+  * @param  cdc_acm_instance: Pointer to the cdc acm class instance.
+  * @retval none
+  */
+VOID USBD_CDC_ACM_Activate(VOID *cdc_acm_instance)
+{
+  /* USER CODE BEGIN USBD_CDC_ACM_Activate */
+	cdc_acm = (UX_SLAVE_CLASS_CDC_ACM *)cdc_acm_instance;
+//UX_PARAMETER_NOT_USED(cdc_acm_instance);
+  /* USER CODE END USBD_CDC_ACM_Activate */
+
+  return;
+}
+
+/**
+  * @brief  USBD_CDC_ACM_Deactivate
+  *         This function is called when extraction of a CDC ACM device.
+  * @param  cdc_acm_instance: Pointer to the cdc acm class instance.
+  * @retval none
+  */
+VOID USBD_CDC_ACM_Deactivate(VOID *cdc_acm_instance)
+{
+  /* USER CODE BEGIN USBD_CDC_ACM_Deactivate */
+  UX_PARAMETER_NOT_USED(cdc_acm_instance);
+  /* USER CODE END USBD_CDC_ACM_Deactivate */
+
+  return;
+}
+
+/**
+  * @brief  USBD_CDC_ACM_ParameterChange
+  *         This function is invoked to manage the CDC ACM class requests.
+  * @param  cdc_acm_instance: Pointer to the cdc acm class instance.
+  * @retval none
+  */
+VOID USBD_CDC_ACM_ParameterChange(VOID *cdc_acm_instance)
+{
+  /* USER CODE BEGIN USBD_CDC_ACM_ParameterChange */
+  UX_PARAMETER_NOT_USED(cdc_acm_instance);
+  /* USER CODE END USBD_CDC_ACM_ParameterChange */
+
+  return;
+}
+
+/* USER CODE BEGIN 1 */
+VOID usbx_cdc_acm_write_thread_entry(ULONG thread_input)
+{
+      /* Private Variables */
+      ULONG tx_actual_length;
+      const uint8_t message[] = "USBX Application Running!\r\n";
+      while(1)
+      {
+    	  if(cdc_acm != UX_NULL)
+    	      	  {
+    	               ux_device_class_cdc_acm_write(cdc_acm, (UCHAR *)(message), sizeof(message), &tx_actual_length);
+    	      	  }
+//             ux_device_class_cdc_acm_write(cdc_acm, (UCHAR *)(message), sizeof(message), &tx_actual_length);
+             tx_thread_sleep(100);
+      }
+}
+
+
+VOID usbx_cdc_acm_read_thread_entry(ULONG thread_input)
+{
+	 ULONG rx_len;
+	    UINT status;
+	    UINT q_status;
+
+	    crc_usb = CRC16_START_VALUE;
+	    total_len = 0;
+
+	    while (1)
+	    {
+	        if (cdc_acm != UX_NULL)
+	        {
+	            status = ux_device_class_cdc_acm_read(
+	                        cdc_acm,
+							pkt_flash.data_f,
+							USB_RECEIVE_SIZE,
+	                        &rx_len);
+
+
+
+	            if (status == UX_SUCCESS && rx_len > 0)
+	            {
+	            	pkt_flash.length = rx_len;
+
+		            total_len += rx_len;
+
+	                q_status = tx_queue_send(&usb_rx_queue, &pkt_flash, TX_NO_WAIT);
+	                /* Send to flash thread */
+	                if (q_status == TX_SUCCESS)
+	                {
+//	                    crc_usb = crc16_ccitt_bin(pkt_flash.data_f, rx_len, crc_usb);
+
+
+	                    Set_delay(USB_FLASH_DLY, 3000, &usb_delay_flag);
+
+	                }
+	            }
+	        }
+
+	        tx_thread_sleep(1);   // keep USB responsive
+	    }
+
+}
+
+
+
+/* USER CODE END 1 */

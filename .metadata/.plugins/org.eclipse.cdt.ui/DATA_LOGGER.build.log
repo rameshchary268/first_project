@@ -1,0 +1,6 @@
+18:42:20 **** Incremental Build of configuration Debug for project DATA_LOGGER ****
+make -j8 all 
+Command canceled
+
+18:42:24 Build Cancelled. (took 3s.714ms)
+

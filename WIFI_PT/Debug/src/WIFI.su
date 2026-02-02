@@ -1,0 +1,8 @@
+../src/WIFI.c:86:6:HAL_UARTEx_RxEventCallback	16	static
+../src/WIFI.c:109:6:HAL_UART_TxCpltCallback	16	static
+../src/WIFI.c:117:6:HAL_UART_ErrorCallback	16	static
+../src/WIFI.c:128:6:Wifi_init	24	static
+../src/WIFI.c:139:9:Check_CTS	4	static
+../src/WIFI.c:144:6:Assert_RTS	8	static
+../src/WIFI.c:149:6:Deassert_RTS	8	static
+../src/WIFI.c:155:7:WIFI_Process	48	static

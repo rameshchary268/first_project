@@ -1,0 +1,17 @@
+11:23:26 **** Incremental Build of configuration Debug for project cdc_dk1 ****
+make -j8 all 
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32U5G9xx -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Drivers/CMSIS/Include -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Middlewares/ST/threadx/common/inc -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+arm-none-eabi-gcc -o "cdc_dk1.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\STM32ubeIDE_Coiambatore\Package tracker\cdc_dk1\cdc_dk1\STM32U5G9NJHXQ_FLASH.ld" --specs=nosys.specs -Wl,-Map="cdc_dk1.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: cdc_dk1.elf
+ 
+arm-none-eabi-size  cdc_dk1.elf 
+arm-none-eabi-objdump -h -S cdc_dk1.elf  > "cdc_dk1.list"
+   text	   data	    bss	    dec	    hex	filename
+  92928	    108	  33336	 126372	  1eda4	cdc_dk1.elf
+Finished building: default.size.stdout
+ 
+Finished building: cdc_dk1.list
+ 
+
+11:23:36 Build Finished. 0 errors, 0 warnings. (took 9s.530ms)
+

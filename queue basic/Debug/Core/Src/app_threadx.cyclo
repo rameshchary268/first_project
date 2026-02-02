@@ -1,0 +1,4 @@
+../Core/Src/app_threadx.c:76:6:App_ThreadX_Init	1
+../Core/Src/app_threadx.c:123:6:MX_ThreadX_Init	1
+../Core/Src/app_threadx.c:137:6:File_Process_Thread_entry	1
+../Core/Src/app_threadx.c:154:6:Flash_Write_Thread_entry	1

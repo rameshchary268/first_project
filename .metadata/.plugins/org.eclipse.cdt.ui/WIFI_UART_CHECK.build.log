@@ -1,0 +1,10 @@
+15:05:37 **** Incremental Build of configuration Debug for project WIFI_UART_CHECK ****
+make -j8 all 
+arm-none-eabi-size  WIFI_UART_CHECK.elf 
+   text	   data	    bss	    dec	    hex	filename
+    860	      0	   1568	   2428	    97c	WIFI_UART_CHECK.elf
+Finished building: default.size.stdout
+ 
+
+15:05:37 Build Finished. 0 errors, 0 warnings. (took 534ms)
+

@@ -1,0 +1,8 @@
+xmodem_info
+wifi_info
+pkt_flash
+total_len
+crc_flash
+crc_usb
+current_sector
+current_offset

@@ -1,0 +1,271 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file    app_threadx.c
+  * @author  MCD Application Team
+  * @brief   ThreadX applicative file
+  ******************************************************************************
+    * @attention
+  *
+  * Copyright (c) 2025 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+/* Includes ------------------------------------------------------------------*/
+#include "app_threadx.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include <stdint.h>
+#include <app_usbx_device.h>
+#include "BLE.h"
+#include "WIFI.h"
+#include "Delay.h"
+#include <Flash.h>
+#include "stdio.h"
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+
+uint8_t rx_buf1[1024];
+uint32_t current_offset;
+uint32_t current_sector;
+uint8_t buf[64];
+
+
+
+extern uint16_t crc_usb;
+extern uint16_t crc_flash;
+
+extern uint32_t total_len;
+
+extern uint8_t  file_in_progress;
+extern uint8_t  file_completed;
+extern uint32_t usb_delay_flag;
+ TX_QUEUE usb_rx_queue;
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+#define THREAD_STACK_SIZE 1024*10
+
+#define FILE_TIMEOUT_MS 5000
+#define FILE_TIMEOUT_TICKS (FILE_TIMEOUT_MS * TX_TIMER_TICKS_PER_SECOND / 1000)
+#define QUEUE_LENGTH         8
+
+/* Queue storage area */
+usb_packet_t usb_queue_buffer[USB_QUEUE_DEPTH];
+
+TX_TIMER file_timeout_timer;
+
+//volatile uint32_t total_bytes = 0;
+//volatile uint8_t  file_in_progress = 0;
+//volatile uint8_t  file_completed = 0;
+
+
+static TX_THREAD WIFI_thread;
+
+static TX_THREAD SPI_flash;
+static TX_THREAD File_Process;
+
+uint8_t WIFI_stack[THREAD_STACK_SIZE];
+uint8_t SPI_flash_stack[THREAD_STACK_SIZE];
+uint8_t File_Process_stack[THREAD_STACK_SIZE];
+
+TX_EVENT_FLAGS_GROUP event_flags;
+TX_QUEUE flash_queue;
+
+flash_packet_t flash_queue_buffer[FLASH_QUEUE_DEPTH];
+extern flash_packet_t pkt_flash;
+//
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+/* USER CODE BEGIN PV */
+extern TIM_HandleTypeDef htim6;
+extern TX_EVENT_FLAGS_GROUP event_flags;
+ULONG actual_flags;
+
+extern flash_packet_t pkt_flash;
+extern  usb_packet_t usb_queue_buffer[USB_QUEUE_DEPTH];
+
+//VOID BLE_thread_entry(ULONG arg);
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/**
+  * @brief  Application ThreadX Initialization.
+  * @param memory_ptr: memory pointer
+  * @retval int
+  */
+UINT App_ThreadX_Init(VOID *memory_ptr)
+{
+  UINT ret = TX_SUCCESS;
+  /* USER CODE BEGIN App_ThreadX_MEM_POOL */
+
+  /* USER CODE END App_ThreadX_MEM_POOL */
+  /* USER CODE BEGIN App_ThreadX_Init */
+
+   tx_thread_create(&WIFI_thread,"WIFI thread",WIFI_thread_entry,0x1234,WIFI_stack,THREAD_STACK_SIZE,15,15,1,TX_AUTO_START);
+
+//   tx_thread_create(&BLE_thread,"BLE thread",BLE_thread_entry,0x124,BLE_stack,THREAD_STACK_SIZE,20,20,1,TX_AUTO_START);
+  tx_thread_create(&File_Process,"File Process thread",File_Process_Thread_entry,0x124,File_Process_stack,THREAD_STACK_SIZE,20,20,1,TX_AUTO_START);
+
+//
+
+  tx_queue_create(&usb_rx_queue,
+                     "usb_rx Queue",
+                     TX_1_ULONG,
+					 usb_queue_buffer,
+                     sizeof(usb_queue_buffer));
+
+
+
+   tx_thread_create(&SPI_flash,"SPI_flash thread",SPI_flash_thread_entry,0x1234,SPI_flash_stack,THREAD_STACK_SIZE,15,15,1,TX_AUTO_START);
+
+
+
+  /* USER CODE END App_ThreadX_Init */
+
+  return ret;
+}
+
+  /**
+  * @brief  Function that implements the kernel's initialization.
+  * @param  None
+  * @retval None
+  */
+void MX_ThreadX_Init(void)
+{
+  /* USER CODE BEGIN Before_Kernel_Start */
+	if (HAL_TIM_RegisterCallback(&htim6, HAL_TIM_PERIOD_ELAPSED_CB_ID, TimeBase_Gen) == HAL_OK)
+		 {
+		   // Successfully added the call-back function
+			HAL_TIM_Base_Start_IT(&htim6);        // Start Timer3
+		   HAL_NVIC_EnableIRQ(TIM6_IRQn);        // Enable Timer3 interrupt
+		 }
+
+  /* USER CODE END Before_Kernel_Start */
+
+  tx_kernel_enter();
+
+  /* USER CODE BEGIN Kernel_Start_Error */
+
+  /* USER CODE END Kernel_Start_Error */
+}
+
+/* USER CODE BEGIN 1 */
+VOID WIFI_thread_entry(ULONG arg)
+{
+	while(1)
+	{
+		WIFI_Process();
+	    //BLE_Process();
+
+
+
+	}
+
+}
+
+UINT s1,s2;
+
+
+
+VOID SPI_flash_thread_entry(ULONG arg)
+{
+
+	  UINT q_status;
+	    Flash_Enter4ByteMode();
+	    Flash_WriteStatus(0x00);
+
+	    current_sector = CONFIG_START_SECTOR;
+	    current_offset = 0;
+
+	    uint8_t first_sec =0;
+
+
+	    while (1)
+	    {
+
+
+	    	q_status = tx_queue_receive(&usb_rx_queue, &pkt_flash, TX_WAIT_FOREVER);
+	    	if(first_sec == 0)
+	    	{
+	    		Flash_EraseSector(current_sector);
+	    		first_sec = 1;
+
+	    	}
+
+
+//	    	crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+	        Flash_WriteBuffer(current_sector,
+	                          current_offset,
+							  pkt_flash.data_f,
+							  pkt_flash.length);
+
+	        current_offset += pkt_flash.length;
+
+	        if (current_offset >= FLASH_SECTOR_SIZE)
+	        {
+	            current_sector++;
+	            current_offset = 0;
+	            Flash_EraseSector(current_sector);
+	        }
+	        tx_thread_sleep(1);
+
+	    }
+
+
+}
+
+void File_Process_Thread_entry(ULONG arg)
+{
+
+    while (1)
+    {
+    	 if (usb_delay_flag==1)
+    	        {
+    		 usb_delay_flag = 0;
+
+
+//len = get_total_length(current_sector, 1380352);
+    	      crc_flash = Flash_Calculate_CRC(CONFIG_START_ADDR, total_len);
+//
+//    	            if (crc_usb == crc_flash)
+//    	            {
+//    	                printf("FLASH VERIFY OK\n");
+//    	            }
+//    	            else
+//    	            {
+//    	                printf("FLASH VERIFY FAIL\n");
+//    	            }
+
+//    	            total_len = 0;
+    	        }
+
+    	 	 tx_thread_sleep(1);
+    	    }
+
+
+}
+
+/* USER CODE END 1 */

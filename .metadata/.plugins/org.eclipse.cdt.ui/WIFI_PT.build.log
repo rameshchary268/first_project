@@ -1,0 +1,28 @@
+15:40:31 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:77:18: warning: 'File_Process' defined but not used [-Wunused-variable]
+   77 | static TX_THREAD File_Process;
+      |                  ^~~~~~~~~~~~
+../Core/Src/app_threadx.c:76:18: warning: 'SPI_flash' defined but not used [-Wunused-variable]
+   76 | static TX_THREAD SPI_flash;
+      |                  ^~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  94905	    212	 135508	 230625	  384e1	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+
+15:40:41 Build Finished. 0 errors, 3 warnings. (took 10s.47ms)
+

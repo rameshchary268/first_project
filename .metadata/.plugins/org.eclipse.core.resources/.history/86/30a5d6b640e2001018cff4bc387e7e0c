@@ -1,0 +1,217 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file    app_threadx.c
+  * @author  MCD Application Team
+  * @brief   ThreadX applicative file
+  ******************************************************************************
+    * @attention
+  *
+  * Copyright (c) 2025 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+
+/* Includes ------------------------------------------------------------------*/
+#include "app_threadx.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
+#include <stdint.h>
+#include "BLE.h"
+#include "WIFI.h"
+#include "Delay.h"
+#include <Flash.h>
+/* USER CODE END Includes */
+
+/* Private typedef -----------------------------------------------------------*/
+/* USER CODE BEGIN PTD */
+uint8_t write_data1[25] = "Hello sai krishna";
+uint8_t write_data2[25] = "krishna krishna krishna";
+uint8_t read_data[25];
+
+/* USER CODE END PTD */
+
+/* Private define ------------------------------------------------------------*/
+/* USER CODE BEGIN PD */
+#define THREAD_STACK_SIZE 1024*10
+
+
+static TX_THREAD WIFI_thread;
+
+static TX_THREAD SPI_flash;
+
+uint8_t WIFI_stack[THREAD_STACK_SIZE];
+uint8_t SPI_flash_stack[THREAD_STACK_SIZE];
+
+
+
+TX_QUEUE flash_queue;
+flash_packet_t flash_queue_buffer[FLASH_QUEUE_DEPTH];
+
+/* USER CODE END PD */
+
+/* Private macro -------------------------------------------------------------*/
+/* USER CODE BEGIN PM */
+
+/* USER CODE END PM */
+
+/* Private variables ---------------------------------------------------------*/
+/* USER CODE BEGIN PV */
+extern TIM_HandleTypeDef htim6;
+
+VOID WIFI_thread_entry(ULONG arg);
+VOID MAX_RTD_entry(ULONG arg);
+//VOID BLE_thread_entry(ULONG arg);
+
+/* USER CODE END PV */
+
+/* Private function prototypes -----------------------------------------------*/
+/* USER CODE BEGIN PFP */
+
+/* USER CODE END PFP */
+
+/**
+  * @brief  Application ThreadX Initialization.
+  * @param memory_ptr: memory pointer
+  * @retval int
+  */
+UINT App_ThreadX_Init(VOID *memory_ptr)
+{
+  UINT ret = TX_SUCCESS;
+  /* USER CODE BEGIN App_ThreadX_MEM_POOL */
+
+  /* USER CODE END App_ThreadX_MEM_POOL */
+  /* USER CODE BEGIN App_ThreadX_Init */
+
+//   tx_thread_create(&WIFI_thread,"WIFI thread",WIFI_thread_entry,0x1234,WIFI_stack,THREAD_STACK_SIZE,15,15,1,TX_AUTO_START);
+
+//   tx_thread_create(&BLE_thread,"BLE thread",BLE_thread_entry,0x124,BLE_stack,THREAD_STACK_SIZE,20,20,1,TX_AUTO_START);
+
+
+
+   tx_thread_create(&SPI_flash,"SPI_flash thread",SPI_flash_thread_entry,0x1234,SPI_flash_stack,THREAD_STACK_SIZE,15,15,1,TX_AUTO_START);
+
+
+   tx_queue_create(&flash_queue,
+                   "Flash Queue",
+                   sizeof(flash_packet_t) / sizeof(ULONG),
+                   flash_queue_buffer,
+                   sizeof(flash_queue_buffer));
+  /* USER CODE END App_ThreadX_Init */
+
+  return ret;
+}
+
+  /**
+  * @brief  Function that implements the kernel's initialization.
+  * @param  None
+  * @retval None
+  */
+void MX_ThreadX_Init(void)
+{
+  /* USER CODE BEGIN Before_Kernel_Start */
+	if (HAL_TIM_RegisterCallback(&htim6, HAL_TIM_PERIOD_ELAPSED_CB_ID, TimeBase_Gen) == HAL_OK)
+		 {
+		   // Successfully added the call-back function
+			HAL_TIM_Base_Start_IT(&htim6);        // Start Timer3
+		   HAL_NVIC_EnableIRQ(TIM6_IRQn);        // Enable Timer3 interrupt
+		 }
+
+  /* USER CODE END Before_Kernel_Start */
+
+  tx_kernel_enter();
+
+  /* USER CODE BEGIN Kernel_Start_Error */
+
+  /* USER CODE END Kernel_Start_Error */
+}
+
+/* USER CODE BEGIN 1 */
+VOID WIFI_thread_entry(ULONG arg)
+{
+	while(1)
+	{
+		WIFI_Process();
+	    //BLE_Process();
+	}
+}
+
+
+VOID SPI_flash_thread_entry(ULONG arg)
+{
+
+	 flash_packet_t pkt;
+	    uint32_t sector = 10;
+	    uint32_t offset = 0;
+
+	    Flash_EraseSector(sector);
+
+	    while (1)
+	    {
+	        tx_queue_receive(&flash_queue, &pkt, TX_WAIT_FOREVER);
+
+	        Flash_WriteBuffer(sector, offset, pkt.data, pkt.length);
+
+	        offset += pkt.length;
+
+	        // Move to next sector safely
+	        if (offset >= FLASH_SECTOR_SIZE)
+	        {
+	            sector++;
+	            offset = 0;
+	            Flash_EraseSector(sector);
+	        }
+	    }
+
+
+//	uint8_t tx_buf[1024];
+//	uint8_t rx_buf[1024];
+//
+//	// Fill test pattern
+//	for (int i = 0; i < 1024; i++)
+//	    tx_buf[i] = i & 0xFF;
+//
+//	  Flash_Enter4ByteMode();
+//	       Flash_WriteStatus(0x00);  // Protection Disable
+////	       Fullchip_erase();
+//
+//
+//
+//////	        Flash_EraseSector(1);  //Erase Sector
+////	       Flash_EraseSector(15);
+////	       Flash_sectorprog(15, write_data1, 25);
+////	       Flash_Read(15, read_data, 25);
+////	       Flash_EraseSector(15);
+////	       Flash_sectorprog(15, write_data2, 25);
+////	       Flash_Read(15, read_data, 25);
+//////	        Flash_sectorprog(1, write_data, 25);
+//////	         Read back
+////
+////	        Flash_Read(1, read_data, 25);
+//
+//	       // 1. Erase
+//	       Flash_EraseSector(10);
+//
+//	       // 2. Write 1 KB
+//	       Flash_WriteBuffer(10, 0, tx_buf, 1024);
+//
+//	       // 3. Read back
+//	       Flash_ReadBuffer(10, 0, rx_buf, 1024);
+//
+//	       // 4. Count valid data
+//	       uint32_t valid = Flash_CountValidData(rx_buf, 1024);
+//
+//
+//	        while(1)
+//			{
+//
+//			}
+}
+/* USER CODE END 1 */

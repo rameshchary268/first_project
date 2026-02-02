@@ -1,0 +1,2 @@
+../Application/Crc.c:81:16:crc16_ccitt	24	static
+../Application/Crc.c:92:16:crc16_ccitt_bin	32	static

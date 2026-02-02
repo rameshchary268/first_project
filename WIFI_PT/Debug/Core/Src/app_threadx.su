@@ -1,0 +1,6 @@
+../Core/Src/app_threadx.c:107:6:App_ThreadX_Init	56	static
+../Core/Src/app_threadx.c:151:6:MX_ThreadX_Init	8	static
+../Core/Src/app_threadx.c:171:6:WIFI_thread_entry	16	static
+../Core/Src/app_threadx.c:181:6:SPI_flash_thread_entry	24	static
+../Core/Src/app_threadx.c:284:6:File_Process_Thread_entry	16	static
+../Core/Src/app_threadx.c:299:6:File_Timeout_Timer_Callback	16	static

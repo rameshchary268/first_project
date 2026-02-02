@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;WIFI_PT/Debug/WIFI_PT-INHY2-8J6VC33.elf&apos;" deleteContents="false" description="Delete resource &apos;WIFI_PT/Debug/WIFI_PT-INHY2-8J6VC33.elf&apos;" element1="/WIFI_PT/Debug/WIFI_PT-INHY2-8J6VC33.elf" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1765889793899"/>
+</session>

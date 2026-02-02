@@ -1,0 +1,2 @@
+../Application/BLE.c:29:6:BLE_init	24	static
+../Application/BLE.c:39:6:BLE_Process	16	static

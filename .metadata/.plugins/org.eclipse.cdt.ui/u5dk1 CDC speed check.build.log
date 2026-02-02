@@ -1,0 +1,334 @@
+17:55:23 **** Incremental Build of configuration Debug for project u5dk1 CDC speed check ****
+make -j8 all 
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUX_INCLUDE_USER_DEFINE_FILE -DUSE_HAL_DRIVER -DSTM32U5G9xx -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUX_INCLUDE_USER_DEFINE_FILE -DUSE_HAL_DRIVER -DSTM32U5G9xx -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+arm-none-eabi-gcc -mcpu=cortex-m33 -g3 -DDEBUG -DTX_SINGLE_MODE_NON_SECURE=1 -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -x assembler-with-cpp -MMD -MP -MF"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.d" -MT"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.o" "../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s"
+arm-none-eabi-gcc -mcpu=cortex-m33 -g3 -DDEBUG -DTX_SINGLE_MODE_NON_SECURE=1 -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -x assembler-with-cpp -MMD -MP -MF"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.d" -MT"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.o" "../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s"
+arm-none-eabi-gcc -mcpu=cortex-m33 -g3 -DDEBUG -DTX_SINGLE_MODE_NON_SECURE=1 -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -x assembler-with-cpp -MMD -MP -MF"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.d" -MT"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.o" "../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s"
+arm-none-eabi-gcc -mcpu=cortex-m33 -g3 -DDEBUG -DTX_SINGLE_MODE_NON_SECURE=1 -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -x assembler-with-cpp -MMD -MP -MF"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.d" -MT"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.o" "../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s"
+arm-none-eabi-gcc -mcpu=cortex-m33 -g3 -DDEBUG -DTX_SINGLE_MODE_NON_SECURE=1 -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -x assembler-with-cpp -MMD -MP -MF"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.d" -MT"Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.o" "../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.s"
+arm-none-eabi-gcc -mcpu=cortex-m33 -g3 -DDEBUG -DTX_SINGLE_MODE_NON_SECURE=1 -c -I../Core/Inc -I../AZURE_RTOS/App -I../USBX/App -I../USBX/Target -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -I../Drivers/CMSIS/Include -x assembler-with-cpp -MMD -MP -MF"Middlewares/ST/threadx/ports/cortex_m33/gnu/src/tx_thread_context_restore.d" -MT"Middlewares/ST/threadx/ports/cortex_m33/gnu/src/tx_thread_context_restore.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Middlewares/ST/threadx/ports/cortex_m33/gnu/src/tx_thread_context_restore.o" "../Middlewares/ST/threadx/ports/cortex_m33/gnu/src/tx_thread_context_restore.S"
+../USBX/App/ux_device_cdc_acm.c: In function 'usbx_cdc_acm_read_thread_entry':
+../USBX/App/ux_device_cdc_acm.c:116:13: error: 'crc_usb' undeclared (first use in this function)
+  116 |             crc_usb = CRC16_START_VALUE;
+      |             ^~~~~~~
+../USBX/App/ux_device_cdc_acm.c:116:13: note: each undeclared identifier is reported only once for each function it appears in
+../USBX/App/ux_device_cdc_acm.c:116:23: error: 'CRC16_START_VALUE' undeclared (first use in this function)
+  116 |             crc_usb = CRC16_START_VALUE;
+      |                       ^~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:117:13: error: 'total_len' undeclared (first use in this function)
+  117 |             total_len = 0;
+      |             ^~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:125:57: error: 'pkt_flash' undeclared (first use in this function)
+  125 |                                                         pkt_flash.data_f,
+      |                                                         ^~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:126:33: error: 'USB_CHUNK_SIZE' undeclared (first use in this function)
+  126 |                                 USB_CHUNK_SIZE,
+      |                                 ^~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:114:18: warning: unused variable 'q_status' [-Wunused-variable]
+  114 |             UINT q_status;
+      |                  ^~~~~~~~
+../USBX/App/ux_device_cdc_acm.c: At top level:
+../USBX/App/ux_device_cdc_acm.c:153:6: error: redefinition of 'usbx_cdc_acm_read_thread_entry'
+  153 | VOID usbx_cdc_acm_read_thread_entry(ULONG thread_input)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:108:6: note: previous definition of 'usbx_cdc_acm_read_thread_entry' with type 'void(ULONG)' {aka 'void(long unsigned int)'}
+  108 | VOID usbx_cdc_acm_read_thread_entry(ULONG thread_input)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c: In function 'usbx_cdc_acm_read_thread_entry':
+../USBX/App/ux_device_cdc_acm.c:158:5: warning: implicit declaration of function 'Flash_Enter4ByteMode' [-Wimplicit-function-declaration]
+  158 |     Flash_Enter4ByteMode();
+      |     ^~~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:159:5: warning: implicit declaration of function 'Flash_WriteStatus' [-Wimplicit-function-declaration]
+  159 |     Flash_WriteStatus(0x00);
+      |     ^~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:168:34: error: 'UserRxBuffer' undeclared (first use in this function); did you mean 'setbuffer'?
+  168 |                         (UCHAR *)UserRxBuffer,
+      |                                  ^~~~~~~~~~~~
+      |                                  setbuffer
+../USBX/App/ux_device_cdc_acm.c:169:25: error: 'USB_PACKET_SIZE' undeclared (first use in this function)
+  169 |                         USB_PACKET_SIZE,
+      |                         ^~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:188:23: error: 'crc_usb' undeclared (first use in this function)
+  188 |                       crc_usb = crc16_ccitt_bin(UserRxBuffer,
+      |                       ^~~~~~~
+../USBX/App/ux_device_cdc_acm.c:188:33: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  188 |                       crc_usb = crc16_ccitt_bin(UserRxBuffer,
+      |                                 ^~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:192:23: error: 'file_in_progress' undeclared (first use in this function)
+  192 |                       file_in_progress = 1;
+      |                       ^~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:193:23: error: 'file_completed' undeclared (first use in this function)
+  193 |                       file_completed = 0;
+      |                       ^~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:194:23: error: 'last_rx_time' undeclared (first use in this function)
+  194 |                       last_rx_time = HAL_GetTick();
+      |                       ^~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:194:38: warning: implicit declaration of function 'HAL_GetTick' [-Wimplicit-function-declaration]
+  194 |                       last_rx_time = HAL_GetTick();
+      |                                      ^~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:197:27: error: 'current_offset' undeclared (first use in this function)
+  197 |                       if (current_offset == 0)
+      |                           ^~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:199:27: warning: implicit declaration of function 'Flash_EraseSector' [-Wimplicit-function-declaration]
+  199 |                           Flash_EraseSector(current_sector);
+      |                           ^~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:199:45: error: 'current_sector' undeclared (first use in this function)
+  199 |                           Flash_EraseSector(current_sector);
+      |                                             ^~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:203:23: warning: implicit declaration of function 'Flash_WriteBuffer' [-Wimplicit-function-declaration]
+  203 |                       Flash_WriteBuffer(current_sector,
+      |                       ^~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:208:23: error: 'total_len' undeclared (first use in this function)
+  208 |                       total_len += rx_actual_length;
+      |                       ^~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:212:45: error: 'FLASH_SECTOR_SIZE' undeclared (first use in this function)
+  212 |                       if (current_offset >= FLASH_SECTOR_SIZE)
+      |                                             ^~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:217:44: error: 'file_timeout_timer' undeclared (first use in this function)
+  217 |                       tx_timer_deactivate(&file_timeout_timer);
+      |                                            ^~~~~~~~~~~~~~~~~~
+make: *** [USBX/App/subdir.mk:25: USBX/App/ux_device_cdc_acm.o] Error 1
+make: *** Waiting for unfinished jobs....
+../USBX/App/app_usbx_device.c: In function 'USBX_APP_Device_Init':
+../USBX/App/app_usbx_device.c:219:3: warning: implicit declaration of function 'MX_USB_OTG_FS_PCD_Init'; did you mean 'MX_USB_OTG_HS_PCD_Init'? [-Wimplicit-function-declaration]
+  219 |   MX_USB_OTG_FS_PCD_Init();
+      |   ^~~~~~~~~~~~~~~~~~~~~~
+      |   MX_USB_OTG_HS_PCD_Init
+../USBX/App/app_usbx_device.c:229:35: error: 'USB_OTG_FS' undeclared (first use in this function); did you mean 'USB_OTG_HS'?
+  229 |   _ux_dcd_stm32_initialize((ULONG)USB_OTG_FS, (ULONG)&hpcd_USB_OTG_FS);
+      |                                   ^~~~~~~~~~
+      |                                   USB_OTG_HS
+../USBX/App/app_usbx_device.c:229:35: note: each undeclared identifier is reported only once for each function it appears in
+make: *** [USBX/App/subdir.mk:25: USBX/App/app_usbx_device.o] Error 1
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s: Assembler messages:
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s:27: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s:28: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s:68: Error: bad instruction `export _tx_thread_secure_stack_free'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s:80: Error: bad instruction `_free_return_interrupt_enabled'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.s:82: Error: bad instruction `end'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s: Assembler messages:
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:27: Error: bad instruction `extern _tx_thread_system_stack_ptr'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:28: Error: bad instruction `extern _tx_initialize_unused_memory'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:29: Error: bad instruction `extern _tx_timer_interrupt'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:30: Error: bad instruction `extern __main'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:31: Error: bad instruction `extern __vector_table'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:32: Error: bad instruction `extern _tx_thread_current_ptr'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:33: Error: bad instruction `extern _tx_thread_stack_error_handler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:35: Error: bad instruction `system_clock EQU 96000000'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:36: Error: bad instruction `systick_cycles EQU((SYSTEM_CLOCK/100)-1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:38: Error: bad instruction `rseg FREE_MEM:DATA'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:39: Error: bad instruction `public __tx_free_memory_start'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:40: Error: bad instruction `__tx_free_memory_start'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:41: Error: bad instruction `ds32 4'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:43: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:44: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:88: Error: bad instruction `public _tx_initialize_low_level'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:140: Error: bad instruction `public __tx_BadHandler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:145: Error: bad instruction `public __tx_IntHandler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:158: Error: invalid register list to push/pop instruction -- `pop {r0,lr}'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:163: Error: bad instruction `public __tx_SysTickHandler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:164: Error: bad instruction `public SysTick_Handler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:177: Error: invalid register list to push/pop instruction -- `pop {r0,lr}'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:181: Error: bad instruction `public HardFault_Handler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:186: Error: bad instruction `public UsageFault_Handler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:192: Error: unshifted register required -- `tst r1,#0x00100000'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:193: Error: bad instruction `_unhandled_usage_loop'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:210: Error: invalid register list to push/pop instruction -- `pop {r0,lr}'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:232: Error: bad instruction `public __tx_NMIHandler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:237: Error: bad instruction `public __tx_DBGHandler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:241: Error: bad instruction `end'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:100: Error: invalid immediate: -536813568 is out of range
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:100: Error: value of e000e000 too large for field of 2 bytes at 00000008
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:102: Error: invalid offset, value too big (0x00000D08)
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:117: Error: invalid immediate: -536813568 is out of range
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:117: Error: value of e000e000 too large for field of 2 bytes at 00000016
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:125: Error: invalid offset, value too big (0x00000D18)
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:127: Error: invalid offset, value too big (0x00000D1C)
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.s:130: Error: invalid offset, value too big (0x00000D20)
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s: Assembler messages:
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:29: Error: bad instruction `extern __aeabi_memset'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:30: Error: bad instruction `extern _tx_thread_current_ptr'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:31: Error: bad instruction `extern _tx_thread_interrupt_disable'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:32: Error: bad instruction `extern _tx_thread_interrupt_restore'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:33: Error: bad instruction `extern _tx_thread_stack_analyze'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:34: Error: bad instruction `extern _tx_thread_stack_error_handler'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:35: Error: bad instruction `extern _tx_thread_system_state'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:45: Error: bad instruction `public _tx_misra_always_true'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:46: Error: bad instruction `public _tx_misra_block_pool_to_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:47: Error: bad instruction `public _tx_misra_byte_pool_to_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:48: Error: bad instruction `public _tx_misra_char_to_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:49: Error: bad instruction `public _tx_misra_const_char_to_char_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:53: Error: bad instruction `public _tx_misra_indirect_void_to_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:54: Error: bad instruction `public _tx_misra_memset'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:55: Error: bad instruction `public _tx_misra_message_copy'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:59: Error: bad instruction `public _tx_misra_pointer_to_ulong_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:60: Error: bad instruction `public _tx_misra_status_get'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:61: Error: bad instruction `public _tx_misra_thread_stack_check'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:65: Error: bad instruction `public _tx_misra_timer_indirect_to_void_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:66: Error: bad instruction `public _tx_misra_timer_pointer_add'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:67: Error: bad instruction `public _tx_misra_timer_pointer_dif'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:71: Error: bad instruction `public _tx_misra_uchar_pointer_add'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:72: Error: bad instruction `public _tx_misra_uchar_pointer_dif'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:73: Error: bad instruction `public _tx_misra_uchar_pointer_sub'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:74: Error: bad instruction `public _tx_misra_uchar_to_align_type_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:75: Error: bad instruction `public _tx_misra_uchar_to_block_pool_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:80: Error: bad instruction `public _tx_misra_uchar_to_indirect_byte_pool_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:81: Error: bad instruction `public _tx_misra_uchar_to_indirect_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:85: Error: bad instruction `public _tx_misra_uchar_to_void_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:86: Error: bad instruction `public _tx_misra_ulong_pointer_add'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:87: Error:make: *** [Middlewares/ST/threadx/ports/cortex_m33/iar/src/subdir.mk:44: Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_free.o] Error 1
+ bad instruction `public _tx_misra_ulong_pointer_dif'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:88: Error: bad instruction `public _tx_misra_ulong_pointer_sub'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:89: Error: bad instruction `public _tx_misra_ulong_to_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:90: Error: bad instruction `public _tx_misra_ulong_to_thread_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:91: Error: bad instruction `public _tx_misra_user_timer_pointer_get'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:92: Error: bad instruction `public _tx_misra_void_to_block_pool_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:93: Error: bad instruction `public _tx_misra_void_to_byte_pool_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:94: Error: bad instruction `public _tx_misra_void_to_event_flags_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:95: Error: bad instruction `public _tx_misra_void_to_indirect_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:96: Error: bad instruction `public _tx_misra_void_to_mutex_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:97: Error: bad instruction `public _tx_misra_void_to_queue_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:98: Error: bad instruction `public _tx_misra_void_to_semaphore_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:99: Error: bad instruction `public _tx_misra_void_to_thread_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:100: Error: bad instruction `public _tx_misra_void_to_uchar_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:101: Error: bad instruction `public _tx_misra_void_to_ulong_pointer_convert'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:102: Error: bad instruction `public _tx_misra_ipsr_get'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:103: Error: bad instruction `public _tx_misra_control_get'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:104: Error: bad instruction `public _tx_misra_control_set'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:110: Error: bad instruction `public _tx_misra_event_flags_group_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:111: Error: bad instruction `public _tx_misra_event_flags_set_notify_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:112: Error: bad instruction `public _tx_misra_queue_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:113: Error: bad instruction `public _tx_misra_queue_send_notify_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:114: Error: bad instruction `public _tx_misra_semaphore_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:115: Error: bad instruction `public _tx_misra_semaphore_put_notify_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:116: Error: bad instruction `public _tx_misra_thread_entry_exit_notify_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:117: Error: bad instruction `public _tx_misra_thread_not_used'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:147: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:148: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:167: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:168: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:182: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:183: Error: bad instruction `thumb'
+../Midmake: *** [Middlewares/ST/threadx/ports/cortex_m33/iar/src/subdir.mk:44: Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_initialize_low_level.o] Error 1
+dlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:198: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:199: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:201: Error: instruction not supported in Thumb16 mode -- `subs R0,R0,R1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:250: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:251: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:303: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:304: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:306: Error: unshifted register required -- `add R0,R0,R1,LSL#+2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:318: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:319: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:321: Error: instruction not supported in Thumb16 mode -- `mvns R2,#+3'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:322: Error: instruction not supported in Thumb16 mode -- `muls R1,R2,R1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:335: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:336: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:338: Error: instruction not supported in Thumb16 mode -- `subs R0,R0,R1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:339: Error: instruction not supported in Thumb16 mode -- `asrs R0,R0,#+2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:352: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:353: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:360: Error: instruction not supported in Thumb16 mode -- `adds R4,R4,#+4'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:361: Error: instruction not supported in Thumb16 mode -- `adds R3,R3,#+4'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:363: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:363: Error: bad instruction `bcc.n ??_tx_misra_message_copy_0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:364: Error: instruction not supported in Thumb16 mode -- `subs R2,R2,#+1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:365: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:365: Error: bad instruction `b.n ??_tx_misra_message_copy_1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:366: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:369: Error: instruction not supported in Thumb16 mode -- `adds R4,R4,#+4'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:370: Error: instruction not supported in Thumb16 mode -- `adds R3,R3,#+4'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:371: Error: instruction not supported in Thumb16 mode -- `subs R2,R2,#+1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:372: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:374: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:374: Error: bad instruction `bne.n ??_tx_misra_message_copy_2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:375: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:391: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:392: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:394: Error: instruction not supported in Thumb16 mode -- `subs R0,R0,R1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:395: Error: instruction not supported in Thumb16 mode -- `asrs R0,R0,#+2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:408: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:409: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:411: Error: unshifted register required -- `add R0,R0,R1,LSL#+2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:424: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:425: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:427: Error: instruction not supported in Thumb16 mode -- `subs R0,#8'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:441: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:442: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:449: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:449: Error: bad instruction `beq.n ??_tx_misra_thread_stack_check_0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:451: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:451: Error: bad instruction `ldr.n R2,??DataTable2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:453: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:453: Error: bad instruction `bne.n ??_tx_misra_thread_stack_check_0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:457: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:457: Error: bad instruction `bcs.n ??_tx_misra_thread_stack_check_1'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:460: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:464: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:464: Error: bad instruction `bne.n ??_tx_misra_thread_stack_check_2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:468: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:468: Error: bad instruction `bne.n ??_tx_misra_thread_stack_check_2'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:472: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:472: Error: bad instruction `bcs.n ??_tx_misra_thread_stack_check_3'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:473: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:478: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:482: Error: unexpected character `n' in type specifier
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:482: Error: bad instruction `beq.n ??_tx_misra_thread_stack_check_0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:487: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:633: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:634: Error: bad instruction `section_type 0x1,0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:635: Error: bad instruction `data'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:636: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:637: Error: bad instruction `dc32 0x54485244'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:639: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:640: Error: bad instruction `section_type 0x1,0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:641: Error: bad instruction `data'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:642: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:643: Error: bad instruction `dc32 _tx_thread_system_state'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:645: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:646: Error: bad instruction `section_type 0x1,0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:647: Error: bad instruction `data'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:648: Error: junk at end of line, first unrecognized character is `?'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:649: Error: bad instruction `dc32 _tx_thread_current_ptr'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:660: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:661: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:675: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:676: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:690: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:691: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:705: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:706: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:720: Error: bad instruction `section `.text`:CODE:NOROOT(1)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:721: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:762: Error: bad instruction `section `.iar_vfe_header`:DATA:NOALLOC:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:763: Error: bad instruction `section_type 0x1,0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:764: Error: bad instruction `data'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:765: Error: bad instruction `dc32 0'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:767: Error: bad instruction `end'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:463: Error: invalid immediate: -269488145 is out of range
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:463: Error: value of efefefef too large for field of 2 bytes at 0000006a
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:466: Error: invalid offset, value too big (0x00000001)
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:467: Error: invalid immediate: -269488145 is out of range
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:467: Error: value of efefefef too large for field of 2 bytes at 00000070
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:480: Error: invalid offset, value too big (0xFFFFFFFC)
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:481: Error: invalid immediate: -269488145 is out of range
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.s:481: Error: value of efefefef too large for field of 2 bytes at 0000008a
+make: *** [Middlewares/ST/threadx/ports/cortex_m33/iar/src/subdir.mk:44: Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_misra.o] Error 1
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.s: Assembler messages:
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.s:27: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.s:28: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.s:72: Error: bad instruction `export _tx_thread_secure_stack_initialize'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.s:82: Error: bad instruction `end'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s: Assembler messages:
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s:27: Error: bad instruction `section `.text`:CODE:NOROOT(2)'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s:28: Error: bad instruction `thumb'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s:70: Error: bad instruction `export _tx_thread_secure_stack_allocate'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s:82: Error: bad instruction `_alloc_return_interrupt_enabled'
+../Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.s:84: Error: bad instruction `end'
+make: *** [Middlewares/ST/threadx/ports/cortex_m33/iar/src/subdir.mk:44: Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_initialize.o] Error 1
+make: *** [Middlewares/ST/threadx/ports/cortex_m33/iar/src/subdir.mk:44: Middlewares/ST/threadx/ports/cortex_m33/iar/src/tx_thread_secure_stack_allocate.o] Error 1
+"make -j8 all" terminated with exit code 2. Build might be incomplete.
+
+17:55:42 Build Failed. 242 errors, 8 warnings. (took 19s.806ms)
+

@@ -1,0 +1,545 @@
+12:31:07 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../src/Delay.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"src/Delay.d" -MT"src/Delay.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "src/Delay.o"
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../USBX/App/app_usbx_device.c:62:17: warning: 'usb_rx_queue' defined but not used [-Wunused-variable]
+   62 | static TX_QUEUE usb_rx_queue;
+      |                 ^~~~~~~~~~~~
+../USBX/App/app_usbx_device.c:59:18: warning: 'ux_cdc_write_thread' defined but not used [-Wunused-variable]
+   59 | static TX_THREAD ux_cdc_write_thread;
+      |                  ^~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../AZURE_RTOS/App/app_azure_rtos.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"AZURE_RTOS/App/app_azure_rtos.d" -MT"AZURE_RTOS/App/app_azure_rtos.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "AZURE_RTOS/App/app_azure_rtos.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:219:29: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  219 |                 crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+      |                             ^~~~~~~~~~~~~~~
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87532	    114	 655332	 742978	  b5642	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+12:32:01 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../src/Delay.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"src/Delay.d" -MT"src/Delay.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "src/Delay.o"
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../USBX/App/app_usbx_device.c:62:17: warning: 'usb_rx_queue' defined but not used [-Wunused-variable]
+   62 | static TX_QUEUE usb_rx_queue;
+      |                 ^~~~~~~~~~~~
+../USBX/App/app_usbx_device.c:59:18: warning: 'ux_cdc_write_thread' defined but not used [-Wunused-variable]
+   59 | static TX_THREAD ux_cdc_write_thread;
+      |                  ^~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../AZURE_RTOS/App/app_azure_rtos.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"AZURE_RTOS/App/app_azure_rtos.d" -MT"AZURE_RTOS/App/app_azure_rtos.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "AZURE_RTOS/App/app_azure_rtos.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:219:29: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  219 |                 crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+      |                             ^~~~~~~~~~~~~~~
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87532	    114	 260580	 348226	  55042	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+12:34:15 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-size  WIFI_PT.elf 
+   text	   data	    bss	    dec	    hex	filename
+  87532	    114	 260580	 348226	  55042	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+12:37:21 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../src/Delay.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"src/Delay.d" -MT"src/Delay.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "src/Delay.o"
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../USBX/App/app_usbx_device.c:62:17: warning: 'usb_rx_queue' defined but not used [-Wunused-variable]
+   62 | static TX_QUEUE usb_rx_queue;
+      |                 ^~~~~~~~~~~~
+../USBX/App/app_usbx_device.c:59:18: warning: 'ux_cdc_write_thread' defined but not used [-Wunused-variable]
+   59 | static TX_THREAD ux_cdc_write_thread;
+      |                  ^~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc "../AZURE_RTOS/App/app_azure_rtos.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"AZURE_RTOS/App/app_azure_rtos.d" -MT"AZURE_RTOS/App/app_azure_rtos.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "AZURE_RTOS/App/app_azure_rtos.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:219:29: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  219 |                 crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+      |                             ^~~~~~~~~~~~~~~
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87528	    114	 137700	 225342	  3703e	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+12:39:11 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../USBX/App/app_usbx_device.c:62:17: warning: 'usb_rx_queue' defined but not used [-Wunused-variable]
+   62 | static TX_QUEUE usb_rx_queue;
+      |                 ^~~~~~~~~~~~
+../USBX/App/app_usbx_device.c:59:18: warning: 'ux_cdc_write_thread' defined but not used [-Wunused-variable]
+   59 | static TX_THREAD ux_cdc_write_thread;
+      |                  ^~~~~~~~~~~~~~~~~~~
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+arm-none-eabi-gcc "../AZURE_RTOS/App/app_azure_rtos.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"AZURE_RTOS/App/app_azure_rtos.d" -MT"AZURE_RTOS/App/app_azure_rtos.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "AZURE_RTOS/App/app_azure_rtos.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:219:29: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  219 |                 crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+      |                             ^~~~~~~~~~~~~~~
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87528	    114	 137700	 225342	  3703e	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+12:46:45 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-size  WIFI_PT.elf 
+   text	   data	    bss	    dec	    hex	filename
+  87528	    114	 137700	 225342	  3703e	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+12:48:10 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../src/Flash.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"src/Flash.d" -MT"src/Flash.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "src/Flash.o"
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../src/Flash.c:231: warning: "FLASH_PAGE_SIZE" redefined
+  231 | #define FLASH_PAGE_SIZE    256
+      | 
+In file included from ../Drivers/CMSIS/Device/ST/STM32U5xx/Include/stm32u5xx.h:114,
+                 from ../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal_def.h:33,
+                 from ../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal_rcc.h:28,
+                 from ../Core/Inc/stm32u5xx_hal_conf.h:264,
+                 from ../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal.h:29,
+                 from ../Core/Inc/main.h:30,
+                 from ../src/Flash.c:8:
+../Drivers/CMSIS/Device/ST/STM32U5xx/Include/stm32u585xx.h:8597: note: this is the location of the previous definition
+ 8597 | #define FLASH_PAGE_SIZE                     0x2000U  /* 8 KB */
+      | 
+../USBX/App/app_usbx_device.c:62:17: warning: 'usb_rx_queue' defined but not used [-Wunused-variable]
+   62 | static TX_QUEUE usb_rx_queue;
+      |                 ^~~~~~~~~~~~
+../USBX/App/app_usbx_device.c:59:18: warning: 'ux_cdc_write_thread' defined but not used [-Wunused-variable]
+   59 | static TX_THREAD ux_cdc_write_thread;
+      |                  ^~~~~~~~~~~~~~~~~~~
+../src/Flash.c: In function 'Flash_CB_Write':
+../src/Flash.c:363:9: warning: implicit declaration of function 'advance_write_pointer'; did you mean 'advance_read_pointer'? [-Wimplicit-function-declaration]
+  363 |         advance_write_pointer(cb, len);
+      |         ^~~~~~~~~~~~~~~~~~~~~
+      |         advance_read_pointer
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+../src/Flash.c: In function 'Flash_Calculate_CRC':
+../src/Flash.c:415:23: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  415 |                 crc = crc16_ccitt_bin(buf, chunk, crc);
+      |                       ^~~~~~~~~~~~~~~
+../src/Flash.c: In function 'Flash_ReadBuffer':
+../src/Flash.c:335:1: warning: control reaches end of non-void function [-Wreturn-type]
+  335 | }
+      | ^
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:219:29: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  219 |                 crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+      |                             ^~~~~~~~~~~~~~~
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87528	    114	 138660	 226302	  373fe	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+12:51:05 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../USBX/App/app_usbx_device.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/app_usbx_device.d" -MT"USBX/App/app_usbx_device.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/app_usbx_device.o"
+../USBX/App/app_usbx_device.c:62:17: warning: 'usb_rx_queue' defined but not used [-Wunused-variable]
+   62 | static TX_QUEUE usb_rx_queue;
+      |                 ^~~~~~~~~~~~
+../USBX/App/app_usbx_device.c:59:18: warning: 'ux_cdc_write_thread' defined but not used [-Wunused-variable]
+   59 | static TX_THREAD ux_cdc_write_thread;
+      |                  ^~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87528	    114	 138660	 226302	  373fe	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+13:02:43 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87504	    114	 138660	 226278	  373e6	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+13:03:32 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../USBX/App/ux_device_cdc_acm.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"USBX/App/ux_device_cdc_acm.d" -MT"USBX/App/ux_device_cdc_acm.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "USBX/App/ux_device_cdc_acm.o"
+../USBX/App/ux_device_cdc_acm.c:102:13: warning: 'advance_write_pointer' defined but not used [-Wunused-function]
+  102 | static void advance_write_pointer(flash_cb_t *cb,uint32_t size)
+      |             ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:219:29: warning: implicit declaration of function 'crc16_ccitt_bin' [-Wimplicit-function-declaration]
+  219 |                 crc_flash = crc16_ccitt_bin(pkt_flash.data_f, pkt_flash.length, crc_flash);
+      |                             ^~~~~~~~~~~~~~~
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87196	    114	 138652	 225962	  372aa	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+13:05:28 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-size  WIFI_PT.elf 
+   text	   data	    bss	    dec	    hex	filename
+  87196	    114	 138652	 225962	  372aa	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+13:07:45 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87500	    114	 138660	 226274	  373e2	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+15:10:25 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  97117	    216	 156360	 253693	  3defd	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+15:11:59 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87500	    114	 138660	 226274	  373e2	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+15:15:24 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../src/WIFI.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"src/WIFI.d" -MT"src/WIFI.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "src/WIFI.o"
+../src/WIFI.c: In function 'WIFI_Process':
+../src/WIFI.c:397:76: warning: pointer targets in passing argument 1 of 'atoi' differ in signedness [-Wpointer-sign]
+  397 |                                     Wifi_ssid[y].Authenication_type = atoi(ssid_buf);
+      |                                                                            ^~~~~~~~
+      |                                                                            |
+      |                                                                            uint8_t * {aka unsigned char *}
+In file included from ../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc/tx_port.h:98,
+                 from ../src/WIFI.c:15:
+C:\ST\STM32CubeIDE_1.15.0\STM32CubeIDE\plugins\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.100.202509120712\tools\bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/include/stdlib.h:81:27: note: expected 'const char *' but argument is of type 'uint8_t *' {aka 'unsigned char *'}
+   81 | int     atoi (const char *__nptr);
+      |               ~~~~~~~~~~~~^~~~~~
+../src/WIFI.c:1003:32: warning: comparison between 'BLE_STATE' and 'enum <anonymous>' [-Wenum-compare]
+ 1003 |             if (BLE_info.state == READ_MESSAGE_SUCCESSFUL)
+      |                                ^~
+../src/WIFI.c:1070:35: warning: implicit declaration of function 'read_bin_file' [-Wimplicit-function-declaration]
+ 1070 |                                   read_bin_file();
+      |                                   ^~~~~~~~~~~~~
+../src/WIFI.c: At top level:
+../src/WIFI.c:1247:7: warning: conflicting types for 'read_bin_file'; have 'void()'
+ 1247 |  void read_bin_file()
+      |       ^~~~~~~~~~~~~
+../src/WIFI.c:1070:35: note: previous implicit declaration of 'read_bin_file' with type 'void()'
+ 1070 |                                   read_bin_file();
+      |                                   ^~~~~~~~~~~~~
+../src/WIFI.c: In function 'read_bin_file':
+../src/WIFI.c:1278:26: warning: implicit declaration of function 'Flash_ReadBuffer' [-Wimplicit-function-declaration]
+ 1278 |                 status = Flash_ReadBuffer(sector_r, offset_r, xmodem_info.buffer, read_len);
+      |                          ^~~~~~~~~~~~~~~~
+../src/WIFI.c: In function 'WIFI_Process':
+../src/WIFI.c:1025:41: warning: 'memset' writing 40960 bytes into a region of size 28672 overflows the destination [-Wstringop-overflow=]
+ 1025 |                                         memset(wifi_rx_bfr, 0x00, 10 * WIFI_MTU);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/WIFI.c:19:11: note: destination object 'wifi_rx_bfr' of size 28672
+   19 | uint8_t   wifi_rx_bfr[7*WIFI_MTU] = {0};
+      |           ^~~~~~~~~~~
+../src/WIFI.c:1026:41: warning: 'memset' writing 12288 bytes into a region of size 4096 overflows the destination [-Wstringop-overflow=]
+ 1026 |                                         memset(wifi_tx_bfr, 0x00, 3 * WIFI_MTU);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../src/WIFI.c:18:11: note: destination object 'wifi_tx_bfr' of size 4096
+   18 | uint8_t   wifi_tx_bfr[1*WIFI_MTU] = {0};//max 3times
+      |           ^~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: In function 'File_Process_Thread_entry':
+../Core/Src/app_threadx.c:244:17: warning: unused variable 'buff' [-Wunused-variable]
+  244 |         uint8_t buff[4096];
+      |                 ^~~~
+../Core/Src/app_threadx.c:243:18: warning: unused variable 'len' [-Wunused-variable]
+  243 |         uint32_t len =0;
+      |                  ^~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  97117	    216	 156360	 253693	  3defd	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+15:37:32 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:74:18: warning: 'WIFI_thread' defined but not used [-Wunused-variable]
+   74 | static TX_THREAD WIFI_thread;
+      |                  ^~~~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  87480	    114	 138660	 226254	  373ce	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
+15:40:31 **** Incremental Build of configuration Debug for project WIFI_PT ****
+make -j8 all 
+arm-none-eabi-gcc "../Core/Src/app_threadx.c" -mcpu=cortex-m33 -std=gnu11 -g3 -DDEBUG -DTX_INCLUDE_USER_DEFINE_FILE -DTX_SINGLE_MODE_NON_SECURE=1 -DUSE_HAL_DRIVER -DSTM32U585xx -DUX_INCLUDE_USER_DEFINE_FILE -c -I../Core/Inc -I../AZURE_RTOS/App -I../Drivers/STM32U5xx_HAL_Driver/Inc -I../Drivers/STM32U5xx_HAL_Driver/Inc/Legacy -I../Middlewares/ST/threadx/common/inc -I../Drivers/CMSIS/Device/ST/STM32U5xx/Include -I../Middlewares/ST/threadx/ports/cortex_m33/gnu/inc -I../Middlewares/ST/threadx/utility/low_power -I../Drivers/CMSIS/Include -I"C:/Users/RameshcharyVadla/OneDrive - ILENSYS TECHNOLOGIES PVT. LTD/Coiambatore/PACKAGE TRACKER/firmware/19-01-26/WIFI_PT/src" -I../USBX/App -I../USBX/Target -I../Middlewares/ST/usbx/common/core/inc -I../Middlewares/ST/usbx/ports/generic/inc -I../Middlewares/ST/usbx/common/usbx_stm32_device_controllers -I../Middlewares/ST/usbx/common/usbx_device_classes/inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/app_threadx.d" -MT"Core/Src/app_threadx.o" --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/app_threadx.o"
+../Core/Src/app_threadx.c: In function 'SPI_flash_thread_entry':
+../Core/Src/app_threadx.c:196:16: warning: variable 'q_status' set but not used [-Wunused-but-set-variable]
+  196 |           UINT q_status;
+      |                ^~~~~~~~
+../Core/Src/app_threadx.c: At top level:
+../Core/Src/app_threadx.c:77:18: warning: 'File_Process' defined but not used [-Wunused-variable]
+   77 | static TX_THREAD File_Process;
+      |                  ^~~~~~~~~~~~
+../Core/Src/app_threadx.c:76:18: warning: 'SPI_flash' defined but not used [-Wunused-variable]
+   76 | static TX_THREAD SPI_flash;
+      |                  ^~~~~~~~~
+arm-none-eabi-gcc -o "WIFI_PT.elf" @"objects.list"   -mcpu=cortex-m33 -T"C:\Users\RameshcharyVadla\OneDrive - ILENSYS TECHNOLOGIES PVT. LTD\Coiambatore\PACKAGE TRACKER\firmware\19-01-26\WIFI_PT\STM32U585VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="WIFI_PT.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: WIFI_PT.elf
+ 
+arm-none-eabi-size  WIFI_PT.elf 
+arm-none-eabi-objdump -h -S WIFI_PT.elf  > "WIFI_PT.list"
+   text	   data	    bss	    dec	    hex	filename
+  94905	    212	 135508	 230625	  384e1	WIFI_PT.elf
+Finished building: default.size.stdout
+ 
+Finished building: WIFI_PT.list
+ 
